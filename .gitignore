@@ -1,24 +1,2 @@
-# Build directories
 dose_calculator/build/
 track_generator/build/
-track_generator_build/
-
-# CMake generated files
-CMakeCache.txt
-CMakeFiles/
-cmake_install.cmake
-
-# Compilation artifacts
-*.o
-*.so
-*.a
-
-# macOS files
-.DS_Store
-
-# VS Code local settings
-.vscode/
-
-# Python cache
-__pycache__/
-*.pyc
