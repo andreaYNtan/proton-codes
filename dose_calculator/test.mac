@@ -1,0 +1,16 @@
+/control/verbose 2
+/run/verbose 2
+/tracking/verbose 2
+
+/run/initialize
+
+/dose_calculator/phantom /home/marc/pmc/G4_WATER.egsphant
+
+/gps/particle proton
+/gps/energy 200 MeV
+/gps/direction 0.0 0.0 1.0
+/gps/position 0 0 0
+/gps/pos/halfx 2 cm
+/gps/pos/halfy 2 cm
+
+/run/beamOn 10
