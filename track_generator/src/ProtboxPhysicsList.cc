@@ -1,40 +1,25 @@
 #include "ProtboxPhysicsList.hh"
 
 #include "G4SystemOfUnits.hh"
-#include "G4PhysicalConstants.hh"
 
-#include "G4RunManager.hh"
-#include "G4Region.hh"
-#include "G4RegionStore.hh"
-#include "G4PhysListFactory.hh"
 #include "G4VPhysicsConstructor.hh"
 
 #include "G4StepLimiter.hh"
-#include "G4UserSpecialCuts.hh"
-#include "G4StepLimiterPhysics.hh"
 
-#include "G4HadronPhysicsQGSP_BIC.hh"
 #include "G4HadronPhysicsQGSP_BIC_AllHP.hh"
-#include "G4EmStandardPhysics_option3.hh"
 #include "G4EmLivermorePhysics.hh"
-#include "G4EmPenelopePhysics.hh"
 #include "G4EmExtraPhysics.hh"
 #include "G4StoppingPhysics.hh"
 #include "G4DecayPhysics.hh"
-#include "G4HadronElasticPhysics.hh"
 #include "G4HadronElasticPhysicsHP.hh"  
 #include "G4RadioactiveDecayPhysics.hh"
 #include "G4IonBinaryCascadePhysics.hh"
-#include "G4DecayPhysics.hh"
 #include "G4NeutronTrackingCut.hh"
-#include "G4LossTableManager.hh"
-#include "G4UnitsTable.hh"
 #include "G4ProcessManager.hh"
-#include "G4IonFluctuations.hh"
-#include "G4IonParametrisedLossModel.hh"
+#include "G4ParticleDefinition.hh"
+#include "G4ParticleTable.hh"
+#include "G4ParticleTableIterator.hh"
 //#include "G4EmProcessOptions.hh"
-#include "G4EmParameters.hh"
-#include "G4ParallelWorldPhysics.hh"
 
 ProtboxPhysicsList::ProtboxPhysicsList() : G4VModularPhysicsList()
 {

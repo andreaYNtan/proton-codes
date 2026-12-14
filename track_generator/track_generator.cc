@@ -1,5 +1,4 @@
 #include "G4RunManager.hh"
-#include "G4MTRunManager.hh"
 #include "G4UImanager.hh"
 #include "ProtboxDetectorConstruction.hh"
 #include "ProtboxPrimaryGeneratorAction.hh"
@@ -42,14 +41,15 @@ int main(int argc, char **argv) {
   //
   G4UImanager* UI = G4UImanager::GetUIpointer();
 
+  G4int commandStatus = 0;
   if (argc != 1) {
      G4String command = "/control/execute ";
      G4String fileName = argv[1];
-     UI->ApplyCommand(command+fileName);
+     commandStatus = UI->ApplyCommand(command+fileName);
   }
 
   delete runManager;
   delete verbosity;
-  return 0;
+  return commandStatus == 0 ? 0 : 1;
 
 }

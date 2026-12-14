@@ -1,6 +1,8 @@
 #include "ProtboxDetectorConstruction.hh"
 #include "ProtboxDetectorMessenger.hh"
 #include "G4NistManager.hh"
+#include "G4Exception.hh"
+#include "G4ios.hh"
 #include "G4RunManager.hh"
 #include "G4Material.hh"
 #include "G4Box.hh"
@@ -15,7 +17,7 @@
 #include "G4PhysicalConstants.hh"
 
 ProtboxDetectorConstruction::ProtboxDetectorConstruction()
- :  protbox_log(0), protbox_phys(0)
+ :  protbox_log(0), stepLimit(nullptr), protbox_phys(0)
 {
     fMessenger = new ProtboxDetectorMessenger(this);
 }
@@ -88,10 +90,14 @@ void ProtboxDetectorConstruction::SetMaterial(const G4String& mat)
   // search the material by its name
   G4Material* material = G4Material::GetMaterial(mat);
 
-  if (material) {
-    if(protbox_log) protbox_log->SetMaterial(material);
-    G4RunManager::GetRunManager()->PhysicsHasBeenModified();
+  if (!material || !protbox_log) {
+    G4Exception("ProtboxDetectorConstruction::SetMaterial", "TrackGen001",
+                FatalException, "Unknown material or uninitialized geometry.");
+    return;
   }
+  protbox_log->SetMaterial(material);
+  G4RunManager::GetRunManager()->PhysicsHasBeenModified();
+  G4cout << "Track generator material: " << protbox_log->GetMaterial()->GetName() << G4endl;
 }
 
 void ProtboxDetectorConstruction::SetMaxStep(G4double maxStep)

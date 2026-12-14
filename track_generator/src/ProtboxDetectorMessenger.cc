@@ -43,7 +43,7 @@ ProtboxDetectorMessenger::ProtboxDetectorMessenger(ProtboxDetectorConstruction *
   fmatCmd = new G4UIcmdWithAString("/track_generator/mat",this);
   fmatCmd->SetGuidance("Select Material for tracks");
   fmatCmd->SetParameterName("tMaterial",false);
-  fmatCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fmatCmd->AvailableForStates(G4State_Idle);
   fmatCmd->SetToBeBroadcasted(false);
 }
 

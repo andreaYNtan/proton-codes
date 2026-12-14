@@ -38,6 +38,7 @@
 #include "G4VModularPhysicsList.hh"
 #include "G4EmConfigurator.hh"
 #include "globals.hh"
+#include <vector>
 
 class G4VPhysicsConstructor;
 

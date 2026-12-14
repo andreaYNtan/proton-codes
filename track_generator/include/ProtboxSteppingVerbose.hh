@@ -50,8 +50,8 @@ class ProtboxSteppingVerbose : public G4SteppingVerbose
   ProtboxSteppingVerbose();
  ~ProtboxSteppingVerbose();
 
-  void StepInfo();
-  void TrackingStarted();
+  void StepInfo() override;
+  void TrackingStarted() override;
 
 };
 

@@ -1,0 +1,15 @@
+/control/verbose 2
+/run/verbose 2
+/tracking/verbose 2
+
+/run/initialize
+
+# G4_WATER, G4_BONE_CORTICAL_ICRP, LUNG
+/track_generator/mat G4_AIR
+
+/gun/particle proton
+/gun/energy 200 MeV
+/gun/direction 0.0 0.0 1.0
+/gun/position 0 0 0
+
+/run/beamOn 1
